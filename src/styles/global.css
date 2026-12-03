@@ -14,7 +14,13 @@
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Dark behind the page so overscroll never shows white, and no rubber-band
+     bounce that pulls the sticky nav away from the top. */
+  background: var(--ink);
+  overscroll-behavior-y: none;
+}
 
 body {
   font-family: "Public Sans", system-ui, sans-serif;
