@@ -1,5 +1,35 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+
+const values = [
+  { icon: "sliders", title: "Simple and practical", body: "Plain language, fixed scopes, and only the work you'll use." },
+  { icon: "camera", title: "Real over generated", body: "Every photo and video shows your actual business." },
+  { icon: "pen", title: "Craft", body: "The smallest job gets the same care as a corporate campaign." },
+  { icon: "sprout", title: "Local roots", body: "We work with, hire, and promote businesses in southeastern Michigan." },
+] as const;
+
+const capabilities = [
+  "Brand identity",
+  "Web design and build",
+  "Local search and Google listings",
+  "Photography",
+  "Video and film",
+  "Print and signage",
+  "Social content",
+  "Art and creative direction",
+];
+
+const clients = [
+  "Bedrock",
+  "Cisco",
+  "City of Detroit",
+  "Crate & Barrel",
+  "Library Street Collective",
+  "Downtown Detroit Partnership",
+  "e3 Refillery",
+  "Ilka Naumann, M.D.",
+];
 ---
 
 <Layout
@@ -10,12 +40,12 @@ import Layout from "../../layouts/Layout.astro";
 >
 
 <!-- ── HERO ── the barn -->
-<header class="hero">
+<header class="hero hero-short">
   <img src="/studio/barn.jpg" alt="The green barn the studio is named for">
   <div class="hero-title">
     <div class="wrap">
       <p class="eyebrow">Studio</p>
-      <h1>A home base for<br>building something.</h1>
+      <h1>We're here to help<br>things grow.</h1>
     </div>
   </div>
 </header>
@@ -23,151 +53,98 @@ import Layout from "../../layouts/Layout.astro";
 <main>
   <div class="wrap">
 
-    <!-- ── LEDE ── -->
-    <section class="lede">
-      <p>
-        The name comes from a real green barn. It belonged to Evan's parents and
-        was home base for her and a group of friends growing up, the place where
-        they made things and tried ideas. Greenbarn carries that forward as a
-        home base for small businesses building something of their own.
-      </p>
-      <p>
-        Small businesses are a large part of what makes a community work, and
-        they compete against companies with much more to spend on how they look.
-        Closing some of that gap is the point of Greenbarn.
-      </p>
-    </section>
-
-    <!-- ── WHY ── -->
-    <section class="band closer">
-      <h2>Why<br><em>Greenbarn.</em></h2>
-      <div>
-        <p>
-          At Bedrock, part of the creative team's job was brand work for
-          small-business tenants who couldn't yet afford it on their own. A new
-          shop got real identity work, because a business that looks established
-          on its first day has a better chance of becoming one.
+    <!-- ── 1. THE STORY: barn, then how the studio started ── -->
+    <section class="st-section st-first">
+      <h2>Named for a real <em>green barn.</em></h2>
+      <div class="st-copy">
+        <p class="st-lead">
+          It belonged to Evan's parents and was home base for her and a group of
+          friends growing up, the place where they made things and tried ideas.
+          Greenbarn carries that forward as a home base for small businesses
+          building something of their own.
         </p>
         <p>
-          Then came e3 Refillery in Dearborn: a shop owner with a strong product
-          who needed a brand, a website, online ordering, and local search
-          visibility, and one person who could handle all of it. More work kept
-          arriving the same way, from businesses that needed several things at
-          once and had no interest in hiring several people to get them.
-          Greenbarn is built for exactly that.
+          Years later at Bedrock, part of Evan's job was brand work for
+          small-business tenants who couldn't yet afford it on their own. A
+          business that looks established on its first day has a better chance
+          of becoming one.
+        </p>
+        <p>
+          Then e3 Refillery in Dearborn needed a brand, a website, online
+          ordering, and local search, all from one person. More businesses kept
+          asking for the same thing. Greenbarn exists to close the gap between
+          small businesses and the companies with much more to spend on how
+          they look.
         </p>
       </div>
     </section>
 
-    <!-- ── BIOS ── -->
-    <section class="band">
-      <div class="band-head">
-        <p class="band-label">Who you work with</p>
-      </div>
-
-      <div class="bios">
-
-        <div class="bio bio-solo">
-          <div class="portrait"><img src="/studio/evan.jpg" alt="Evan Elise Gonzalez"></div>
-          <div>
+    <!-- ── 2. WHO YOU WORK WITH ── -->
+    <section class="st-section">
+      <p class="band-label">Who you work with</p>
+      <div class="bio bio-solo">
+        <div class="portrait"><img src="/studio/evan.jpg" alt="Evan Elise Gonzalez"></div>
+        <div>
           <h3>Evan Elise Gonzalez</h3>
           <p class="role">Founder · Creative Director</p>
           <p>
-            Evan spent eight years at Bedrock Detroit, rising from Multimedia and
-            Design Specialist to Creative Director and keeping brand standards
-            consistent across more than 100 properties. She then led the creative
-            team for Cisco's Global Security Brand and worked as senior creative
-            for Cisco Spaces. More than 10 years across brand, photography, video,
-            and web taught her what matters and what to cut, so small businesses
-            get corporate-level standards without the overhead. BA in
-            Communications and Film, Wayne State University.
+            Evan has been a photographer, art director, and creative director
+            over the past decade, most of it at Bedrock Detroit and Cisco. She
+            started Greenbarn to bring that level of work to small businesses
+            that are just getting going or ready for their next step.
           </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── VALUES ── -->
-    <section class="band">
-      <div class="band-head">
-        <p class="band-label">What we believe</p>
-      </div>
-
-      <div class="svc-teaser">
-        <div>
-          <h3>Simple and practical</h3>
-          <p>Plain language, fixed scopes, and only the work you'll use.</p>
-        </div>
-        <div>
-          <h3>Real over generated</h3>
-          <p>Every photo and video shows your actual business.</p>
-        </div>
-        <div>
-          <h3>Craft</h3>
-          <p>The smallest job gets the same care as a corporate campaign.</p>
-        </div>
-        <div>
-          <h3>Local roots</h3>
-          <p>We work with, hire, and promote businesses in southeastern Michigan.</p>
+          <p>
+            Off the clock she bakes sourdough, works in the garden, and spends
+            as much time outside as she can.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ── AI ── -->
-    <section class="band closer">
-      <h2>Where<br><em>AI fits.</em></h2>
-      <div>
+  </div>
+
+  <!-- ── 3. WHAT WE BELIEVE: full-width green band, values + AI ── -->
+  <section class="st-values">
+    <div class="wrap">
+      <p class="band-label">What we believe</p>
+      <ul class="values">
+        {values.map((v) => (
+          <li>
+            <span class="icon-badge"><Icon name={v.icon} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.body}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="ai-note">
+        <h3>Where AI fits</h3>
         <p>
-          We use AI and say so. It drafts copy, cleans up photos, cuts rough
-          edits, and handles the slow work that would otherwise land on your
-          invoice. Sometimes it produces an image or a piece of content outright,
-          and when it does, we tell you.
-        </p>
-        <p>
-          What it doesn't do is stand in for your business. People hire you
-          because of your work and the people behind it, so the photos of your
-          crew, your shop, and your finished jobs are real ones, taken on a real
-          day. That's the part that earns trust.
+          We use AI and we're open about it. It helps behind the scenes with
+          drafting, photo cleanup, and rough edits, which keeps your costs down.
+          It is never a replacement for the real thing: the photos and video of
+          your people, your shop, and your work are always real, taken on a real
+          day. If we ever use AI to create something outright, we'll tell you.
         </p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ── CAPABILITIES ── -->
-    <section class="band">
-      <div class="band-head">
-        <p class="band-label">What we do</p>
-        <a class="band-link" href="/services">How to work with us &#8594;</a>
-      </div>
+  <div class="wrap">
 
-      <div class="caps">
-        <span>Brand identity</span>
-        <span>Web design and build</span>
-        <span>Local search and Google listings</span>
-        <span>Photography</span>
-        <span>Video and film</span>
-        <span>Print and signage</span>
-        <span>Social content</span>
-        <span>Art direction</span>
-        <span>Creative direction</span>
-      </div>
-    </section>
+    <!-- ── 4. WHAT WE DO + CLIENTS ── -->
+    <section class="st-section st-last">
+      <p class="band-label">What we do</p>
+      <ul class="st-flow">
+        {capabilities.map((c) => <li>{c}</li>)}
+      </ul>
 
-    <!-- ── CLIENTS ── -->
-    <section class="band">
-      <div class="band-head">
-        <p class="band-label">Selected clients</p>
-      </div>
-      <div class="clients">
-        <span>Bedrock</span>
-        <span>Cisco</span>
-        <span>City of Detroit</span>
-        <span>Crate &amp; Barrel</span>
-        <span>Library Street Collective</span>
-        <span>Downtown Detroit Partnership</span>
-        <span>e3 Refillery</span>
-        <span>Ilka Naumann, M.D.</span>
-      </div>
+      <p class="band-label st-label-gap">Selected clients</p>
+      <ul class="st-flow st-flow-quiet">
+        {clients.map((c) => <li>{c}</li>)}
+      </ul>
+
+      <a class="btn" href="/services">How to work with us</a>
     </section>
 
   </div>

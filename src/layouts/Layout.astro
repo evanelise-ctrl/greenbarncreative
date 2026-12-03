@@ -28,8 +28,16 @@ const canonicalUrl = `https://greenbarncreative.com${path === "/" ? "" : path}`;
 const isProjectPage = path.startsWith("/work/") && path !== "/work";
 const isWorkCurrent = path === "/work" || isProjectPage;
 
+const isHome = path === "/";
+
+// Home keeps the nav floating over the full-bleed video.
+// Every other page gets the solid top bar, which is always dark.
+const navClass = isHome
+  ? (navTheme === "light" ? "nav-on-light" : undefined)
+  : "nav-bar";
+
 const logoSrc =
-  navTheme === "light"
+  isHome && navTheme === "light"
     ? "/greenbarn_Barn Icon Green.png"
     : "/greenbarn_Barn Icon white.svg";
 ---
@@ -110,14 +118,44 @@ const logoSrc =
     }
   </script>
 
+  <!-- Runs before the page paints: if the intro was already seen this session,
+       hide it up front so it never flashes on page changes. -->
+  <script is:inline>
+    try {
+      if (sessionStorage.getItem("gb-intro-seen")) {
+        document.documentElement.classList.add("intro-seen");
+      }
+    } catch (e) {}
+  </script>
+
   <style is:global>
+    html.intro-seen #intro { display: none !important; }
     .logo-lockup { display: inline-flex; align-items: center; text-decoration: none; }
-    .logo-lockup img { height: 60px; width: auto; }
     .nav-on-light .links { color: rgba(40, 38, 50, 0.7); }
     .nav-on-light .links a:hover,
     .nav-on-light .links a.current { color: var(--ink); }
+
+    /* Same size and spacing on every page (Home's floating nav and the top
+       bar elsewhere), so the logo doesn't jump when moving between pages. */
+    body > nav {
+      padding-top: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid transparent;
+    }
+    body > nav .logo-lockup img { height: 44px; width: auto; }
     @media (max-width: 760px) {
-      .logo-lockup img { height: 44px; }
+      body > nav { padding-top: 12px; padding-bottom: 12px; }
+      body > nav .logo-lockup img { height: 36px; }
+    }
+
+    /* Top bar on every page except Home. Swap the background for a solid
+       color (e.g. var(--pine) or #1e1b28) if the gradient doesn't work. */
+    nav.nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(90deg, #1e1b28 0%, #282632 45%, #23422c 100%);
+      border-bottom-color: rgba(251, 247, 226, 0.1);
     }
   </style>
 </head>
@@ -125,7 +163,7 @@ const logoSrc =
 
   <IntroSplash />
 
-  <nav class={navTheme === "light" ? "nav-on-light" : undefined}>
+  <nav class={navClass}>
     <a href="/" class="logo-lockup">
       <img src={logoSrc} alt="Greenbarn Creative Co.">
     </a>

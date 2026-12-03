@@ -147,10 +147,11 @@
     function dismiss() {
       intro.classList.add("done");
       document.documentElement.style.overflow = "";
-      sessionStorage.setItem("gb-intro-seen", "1");
+      try { sessionStorage.setItem("gb-intro-seen", "1"); } catch (e) {}
     }
 
-    if (sessionStorage.getItem("gb-intro-seen")) {
+    // Already seen: the <head> script has hidden it before paint.
+    if (document.documentElement.classList.contains("intro-seen")) {
       intro.classList.add("skip");
       return;
     }

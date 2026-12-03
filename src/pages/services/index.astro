@@ -1,5 +1,78 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+
+const services = [
+  {
+    id: "brand",
+    num: "01",
+    icon: "pen",
+    title: "Brand building",
+    intro: "A brand you can put to work right away, and a website that works on a phone. You own every file.",
+    image: { src: "/work/e3-refillery/e3-display-wide.jpg", alt: "e3 Refillery market display with signage and packaging" },
+    items: [
+      { icon: "pen", name: "Logo and brand kit", body: "Primary logo, secondary and icon versions, color palette, two fonts, a short brand guide, and editable social templates. Two directions to choose from." },
+      { icon: "sliders", name: "Brand tune-up", body: "For established businesses. We modernize the logo you have, set the palette and fonts, and rebuild the files in every format." },
+      { icon: "monitor", name: "Website", body: "Mobile-friendly, with a contact form, local SEO, and Google Business Profile setup. Add a project gallery, quote requests, booking, or online ordering." },
+      { icon: "printer", name: "Print and signage", body: "Cards, signs, packaging, and printed materials, prepared and ready for the printer." },
+    ],
+    proof: [
+      { href: "/work/e3-refillery", label: "e3 Refillery" },
+      { href: "/work/drnaumann", label: "Ilka Naumann, M.D." },
+    ],
+    cta: "Start a project",
+  },
+  {
+    id: "photo-video",
+    num: "02",
+    icon: "camera",
+    title: "Photo and video",
+    intro: "Shoot days on location, from a two-hour mini session to a full day. Your crew, your shop, your work, shot on a real day.",
+    image: { src: "/work/detroit-activations/xo-wide-01.jpg", alt: "XO Detroit event photography" },
+    items: [
+      { icon: "camera", name: "Shoot day", body: "Edited photos and short vertical clips of your business, people, and work. Files arrive sorted into labeled folders, ready for web, social, print, and ads." },
+      { icon: "film", name: "Brand video", body: "One 60 to 90 second film for the top of your site and the front of your feed, shot during a shoot day." },
+      { icon: "star", name: "Events", body: "Openings, markets, and activations. Photo, video, or both, turned around fast enough to still be timely." },
+    ],
+    proof: [
+      { href: "/work/bedrock", label: "Bedrock" },
+      { href: "/work/detroit-activations", label: "Detroit Activations" },
+    ],
+    cta: "Book a shoot day",
+  },
+  {
+    id: "support",
+    num: "03",
+    icon: "support",
+    title: "Ongoing support",
+    intro: "Your website, Google listing, and posts, kept current for you, so you stay easy to find without learning a stack of tools.",
+    image: { src: "/work/drnaumann/ilka-hero-poster.jpg", alt: "Ilka Naumann, M.D. practice website" },
+    items: [
+      { icon: "shield", name: "Care", body: "Hosting, domain and security, backups, small site edits, and Google Business Profile upkeep." },
+      { icon: "chat", name: "Presence", body: "Everything in Care, plus a monthly content calendar and regular posts built from your own photos." },
+      { icon: "trend", name: "Growth", body: "Everything in Presence, plus a mini shoot day each quarter, monthly ad designs, and a monthly results summary." },
+    ],
+    proof: null,
+    note: "Month to month after three months. Change plans anytime.",
+    cta: "Ask about support",
+  },
+] as const;
+
+const steps = [
+  { icon: "phone", title: "Discovery call", body: "Free, and no pressure." },
+  { icon: "doc", title: "Clear proposal", body: "Fixed scope, price, and timeline within two business days." },
+  { icon: "camera", title: "Build and shoot", body: "Two rounds of revisions on everything." },
+  { icon: "flag", title: "Launch", body: "Plus a check-in 30 days later." },
+] as const;
+
+const faqs = [
+  { q: "Do I own everything?", a: "Yes. Every project ends with an organized library of your files and a brand guide. You own your website and accounts outright, so you're never locked in." },
+  { q: "Can I hire you for just one thing?", a: "Yes. Packages are the best value, but every service is also available on its own." },
+  { q: "Do I have to stay on a support plan?", a: "Plans have a three-month minimum, then go month to month. You can change or cancel anytime. Packages include three months of Care so you can see it working first." },
+  { q: "Do you use AI?", a: "Yes, and we're open about it. AI helps behind the scenes with things like drafting copy, cleaning up photos, and rough edits, which keeps your costs down. It is never a replacement for the real thing. Your customers want to see your actual people, your actual shop, and your actual work, so every photo and video we make of your business is real, taken on a real day. If we ever use AI to create an image or piece of content outright, we'll tell you." },
+  { q: "Where do you work?", a: "Anywhere in southeastern Michigan. Shoot days happen on location, at your shop, on the job, or at your event." },
+  { q: "What about ad spend?", a: "Ad spend goes straight to Meta or Google, with no markup from us." },
+];
 ---
 
 <Layout
@@ -10,181 +83,124 @@ import Layout from "../../layouts/Layout.astro";
 >
 
 <main>
+
+  <!-- ── TOP: cream band with the two packages ── -->
+  <section class="svc-top">
+    <div class="wrap svc-top-inner">
+      <header class="svc-top-head">
+        <p class="eyebrow">Services</p>
+        <h1>Show up online the way you do in person.</h1>
+        <p>Your customers already know what makes you great. We make sure everyone else can see it too.</p>
+      </header>
+
+      <div class="path-cards">
+        <div class="path-card">
+          <span class="icon-badge"><Icon name="sprout" /></span>
+          <h3>Launch</h3>
+          <p>For businesses just starting up.</p>
+          <ul class="chips">
+            <li>Logo and brand kit</li>
+            <li>Website</li>
+            <li>Half-day shoot</li>
+            <li>3 months of Care</li>
+          </ul>
+        </div>
+        <div class="path-card">
+          <span class="icon-badge"><Icon name="refresh" /></span>
+          <h3>Refresh</h3>
+          <p>For established businesses that are hard to find online.</p>
+          <ul class="chips">
+            <li>Brand tune-up</li>
+            <li>Larger website</li>
+            <li>Full-day shoot</li>
+            <li>3 months of Care</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap">
 
-    <header class="page-head">
-      <p class="eyebrow">Services</p>
-      <h1>Everything your brand<br>needs, in one place.</h1>
-      <p>
-        Brand, website, photography, and video from one team, and someone to
-        keep it running afterward. Most clients start with a package and move
-        onto support when it ends. Everything is also available on its own.
-      </p>
-    </header>
+    <!-- ── SERVICE LINES ── -->
+    {services.map((s) => (
+      <section class="svc" id={s.id}>
+        <div class="svc-side">
+          <span class="icon-badge icon-badge-lg"><Icon name={s.icon} size={28} /></span>
+          <p class="service-num">Service {s.num}</p>
+          <h2>{s.title}</h2>
+          <p class="svc-intro">{s.intro}</p>
+          <div class="svc-shot"><img src={s.image.src} alt={s.image.alt} loading="lazy" decoding="async"></div>
+        </div>
 
-    <!-- ── TWO PATHS ── -->
-    <section class="service">
-      <div class="service-head">
-        <div>
-          <p class="service-num">Two ways in</p>
-          <h2>Starting up, or<br>ready for a refresh.</h2>
+        <div class="svc-main">
+          <div class="acc">
+            {s.items.map((item) => (
+              <details>
+                <summary>
+                  <span class="acc-icon"><Icon name={item.icon} size={20} /></span>
+                  <span class="acc-title">{item.name}</span>
+                  <Icon name="chevron" size={18} class="acc-chev" />
+                </summary>
+                <p>{item.body}</p>
+              </details>
+            ))}
+          </div>
+
+          <div class="service-foot">
+            {s.proof ? (
+              <p class="proof">
+                See it in practice:{" "}
+                {s.proof.map((p, i) => (
+                  <>{i > 0 && " and "}<a href={p.href}>{p.label}</a></>
+                ))}
+              </p>
+            ) : (
+              <p class="proof">{s.note}</p>
+            )}
+            <a class="btn" href="#contact">{s.cta}</a>
+          </div>
         </div>
-        <div class="service-intro">
-          Each package brings the pieces together for one kind of business, and
-          costs less than buying them separately. Both include three months of
-          website and Google listing care, so you can see support working before
-          you decide to keep it.
-        </div>
+      </section>
+    ))}
+
+  </div>
+
+  <!-- ── HOW IT WORKS: full-width green band ── -->
+  <section class="steps-band">
+    <div class="wrap">
+      <p class="band-label">How it works</p>
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li>
+            <span class="icon-badge"><Icon name={step.icon} /></span>
+            <span class="step-num">Step {i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- ── FAQ ── -->
+    <section class="faq">
+      <div>
+        <p class="band-label">Questions</p>
+        <h2>Good to know.</h2>
       </div>
-
-      <div class="svc-teaser">
-        <div>
-          <h3>Launch</h3>
-          <p>For businesses just starting up. A logo and brand kit, a website, a half-day shoot, and three months of care. Everything you need to look established on day one.</p>
-        </div>
-        <div>
-          <h3>Refresh</h3>
-          <p>For established businesses that do good work but are hard to find or judge online. A brand tune-up, a larger website, a full-day shoot, and three months of care.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── SERVICE ONE ── -->
-    <section class="service">
-      <div class="service-head">
-        <div>
-          <p class="service-num">Service one</p>
-          <h2>Brand<br>building.</h2>
-        </div>
-        <div class="service-intro">
-          A brand you can put to work right away: a logo that holds up on a truck
-          door and a business card, and a website that works on a phone. No long
-          strategy decks or oversized brand books. Two rounds of revisions on
-          every project, and you own every file.
-        </div>
-      </div>
-
-      <div class="tiles">
-        <div class="tile">
-          <h3>Logo and brand kit</h3>
-          <p>Primary logo, secondary and icon versions, color palette, two fonts, a short brand guide, and editable social templates. Two directions to choose from.</p>
-        </div>
-        <div class="tile">
-          <h3>Brand tune-up</h3>
-          <p>For established businesses: modernize the logo you have, set the palette and fonts, and rebuild the files in every format.</p>
-        </div>
-        <div class="tile">
-          <h3>Website</h3>
-          <p>Mobile-friendly, with a contact form, local SEO, and Google Business Profile setup. Add a project gallery, quote requests, booking, or online ordering.</p>
-        </div>
-        <div class="tile">
-          <h3>Print and signage</h3>
-          <p>Cards, signs, packaging, and printed materials, prepared and ready for the printer.</p>
-        </div>
-      </div>
-
-      <div class="service-foot">
-        <p class="proof">
-          See it in practice:
-          <a href="/work/e3-refillery">e3 Refillery</a> and
-          <a href="/work/drnaumann">Ilka Naumann, M.D.</a>
-        </p>
-        <a class="btn" href="#contact">Start a project</a>
-      </div>
-    </section>
-
-    <!-- ── SERVICE TWO ── -->
-    <section class="service">
-      <div class="service-head">
-        <div>
-          <p class="service-num">Service two</p>
-          <h2>Photo and<br>video.</h2>
-        </div>
-        <div class="service-intro">
-          Shoot days on location, from a two-hour mini session to a full day.
-          Your crew, your shop, your finished jobs, or your event, shot on a real
-          day. Files arrive sorted into labeled folders, and you can use them
-          anywhere: web, social, print, and local ads.
-          <span class="flex-note">Come back once or twice a year to keep it current.</span>
-        </div>
-      </div>
-
-      <div class="tiles">
-        <div class="tile">
-          <h3>Shoot day</h3>
-          <p>Edited photos and short vertical clips of your business, people, and work.</p>
-        </div>
-        <div class="tile">
-          <h3>Brand video</h3>
-          <p>One 60 to 90 second film for the top of your site and the front of your feed, shot during a shoot day.</p>
-        </div>
-        <div class="tile">
-          <h3>Events</h3>
-          <p>Openings, markets, and activations. Photo, video, or both, turned around fast enough to still be timely.</p>
-        </div>
-      </div>
-
-      <div class="service-foot">
-        <p class="proof">
-          See it in practice:
-          <a href="/work/bedrock">Bedrock</a> and
-          <a href="/work/detroit-activations">Detroit Activations</a>
-        </p>
-        <a class="btn" href="#contact">Book a shoot day</a>
-      </div>
-    </section>
-
-    <!-- ── SERVICE THREE ── -->
-    <section class="service">
-      <div class="service-head">
-        <div>
-          <p class="service-num">Service three</p>
-          <h2>Ongoing<br>support.</h2>
-        </div>
-        <div class="service-intro">
-          The website, the Google listing, and the posting schedule, handled for
-          you. That upkeep is also what keeps you findable, since search and AI
-          assistants favor current information and quietly drop what nobody
-          maintains.
-          <span class="flex-note">Month to month after three months. You own your site and accounts.</span>
-        </div>
-      </div>
-
-      <div class="tiles">
-        <div class="tile">
-          <h3>Care</h3>
-          <p>Hosting, domain and security, backups, small site edits, and Google Business Profile upkeep.</p>
-        </div>
-        <div class="tile">
-          <h3>Presence</h3>
-          <p>Care, plus a monthly content calendar and regular posts built from your own photos.</p>
-        </div>
-        <div class="tile">
-          <h3>Growth</h3>
-          <p>Presence, plus a mini shoot day each quarter, monthly ad designs, and a monthly results summary.</p>
-        </div>
-      </div>
-
-      <div class="service-foot">
-        <p class="proof">Change plans anytime. Ad spend goes straight to Meta or Google, with no markup.</p>
-        <a class="btn" href="#contact">Ask about support</a>
-      </div>
-    </section>
-
-    <!-- ── HOW IT WORKS ── -->
-    <section class="service">
-      <div class="service-head">
-        <div>
-          <p class="service-num">How it works</p>
-          <h2>Simple,<br>start to finish.</h2>
-        </div>
-        <div class="service-intro">
-          Every project starts with a free discovery call. Within two business
-          days you get a proposal with a fixed scope, price, and timeline. We
-          check in 30 days after launch, and when the work is done you get an
-          organized library of every file and a brand guide, so you're never
-          locked in.
-        </div>
+      <div class="acc">
+        {faqs.map((f) => (
+          <details>
+            <summary>
+              <span class="acc-title">{f.q}</span>
+              <Icon name="chevron" size={18} class="acc-chev" />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </div>
     </section>
 

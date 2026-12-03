@@ -12,12 +12,12 @@ import Layout from "../../../layouts/Layout.astro";
 >
 
 <!-- ── HERO ──
-     hero.mp4 with hero-poster.jpg as the first frame and reduced-motion fallback. -->
+     Still image for now. To bring the video back, add hero.mp4 and restore:
+     <video autoplay muted loop playsinline poster="/work/cisco-spaces/hero-poster.jpg">
+       <source src="/work/cisco-spaces/hero.mp4" type="video/mp4">
+     </video> -->
 <header class="hero">
   <img src="/work/cisco-spaces/hero-poster.jpg" alt="Cisco Spaces">
-  <video autoplay muted loop playsinline poster="/work/cisco-spaces/hero-poster.jpg">
-    <source src="/work/cisco-spaces/hero.mp4" type="video/mp4">
-  </video>
   <div class="hero-title">
     <div class="wrap">
       <p class="eyebrow">Cisco Spaces</p>
@@ -95,30 +95,6 @@ import Layout from "../../../layouts/Layout.astro";
       </div>
     </section>
 
-    <!-- ── PRODUCT DEMOS ──
-         Silent loops at full width. Duplicate a figure to add more. -->
-    <section class="run">
-      <p class="run-label">Product demos</p>
-
-      <figure class="r-video hoverplay">
-        <video class="loop" muted loop playsinline preload="metadata" data-hover>
-          <source src="/work/cisco-spaces/demo-01.mp4" type="video/mp4">
-        </video>
-      </figure>
-
-      <figure class="r-video hoverplay">
-        <video class="loop" muted loop playsinline preload="metadata" data-hover>
-          <source src="/work/cisco-spaces/demo-02.mp4" type="video/mp4">
-        </video>
-      </figure>
-
-      <figure class="r-video hoverplay">
-        <video class="loop" muted loop playsinline preload="metadata" data-hover>
-          <source src="/work/cisco-spaces/demo-03.mp4" type="video/mp4">
-        </video>
-      </figure>
-    </section>
-
     <!-- ── EVENT COVERAGE ── -->
     <section class="run">
       <p class="run-label">Event coverage</p>
@@ -129,18 +105,6 @@ import Layout from "../../../layouts/Layout.astro";
         <figure class="r-tall"><img src="/work/cisco-spaces/event-tall-01.jpg" alt="Cisco Spaces event coverage"></figure>
         <figure class="r-tall"><img src="/work/cisco-spaces/event-tall-02.jpg" alt="Cisco Spaces event coverage"></figure>
       </div>
-    </section>
-
-    <!-- ── CUSTOMER STORY ──
-         The only piece with speech, so it keeps sound and its own controls. -->
-    <section class="run">
-      <p class="run-label">Customer story</p>
-
-      <figure class="r-play">
-        <video controls playsinline preload="metadata" poster="/work/cisco-spaces/testimonial-poster.jpg">
-          <source src="/work/cisco-spaces/testimonial.mp4" type="video/mp4">
-        </video>
-      </figure>
     </section>
 
   </div>
