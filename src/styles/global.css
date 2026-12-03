@@ -943,7 +943,10 @@ footer a:hover { color: var(--cream50); }
 
 /* ── Studio page layout ──
    One left-aligned column, heading above content. */
-.hero-short { height: min(80vh, 56.25vw); min-height: 420px; }
+/* Matches the barn photo's wide shape (4000x1574) on desktop. When a phone
+   forces a crop, keep the barn (right of center) in frame. */
+.hero-short { height: min(80vh, 39.35vw); min-height: 420px; }
+.hero-short img { object-position: 68% 60%; }
 
 .st-section {
   max-width: 760px;
