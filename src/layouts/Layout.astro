@@ -52,6 +52,11 @@ const logoSrc =
 
   <link rel="canonical" href={canonicalUrl}>
 
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#282632">
+
   <meta property="og:type" content={ogType}>
   <meta property="og:title" content={ogTitle}>
   <meta property="og:description" content={ogDescription}>
@@ -122,6 +127,10 @@ const logoSrc =
        hide it up front so it never flashes on page changes. -->
   <script is:inline>
     try {
+      // Add ?intro to any URL to replay the intro.
+      if (/[?&]intro\b/.test(location.search)) {
+        sessionStorage.removeItem("gb-intro-seen");
+      }
       if (sessionStorage.getItem("gb-intro-seen")) {
         document.documentElement.classList.add("intro-seen");
       }
