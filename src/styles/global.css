@@ -487,7 +487,7 @@ footer a:hover { color: var(--cream50); }
 /* Services teaser */
 .svc-teaser {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1px;
   background: var(--cream20);
   border: 1px solid var(--cream20);
@@ -723,6 +723,21 @@ footer a:hover { color: var(--cream50); }
 }
 
 .bio p { font-size: 0.95rem; line-height: 1.7; color: rgba(251,247,226,0.72); }
+
+/* Single bio: modest photo beside the text, full width */
+.bio-solo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 60ch);
+  gap: 40px;
+  align-items: start;
+}
+.bio-solo .portrait { margin-bottom: 0; }
+
+@media (max-width: 760px) {
+  .bio-solo { grid-template-columns: 1fr; gap: 20px; }
+  .bio-solo .portrait { max-width: 200px; }
+}
 
 /* Capabilities */
 .caps {

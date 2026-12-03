@@ -60,7 +60,7 @@ const logoSrc =
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Greenbarn Creative Co.",
-      "description": "A Dearborn creative studio helping small businesses with brand identity, websites, photography, and film. Corporate event coverage available.",
+      "description": "A creative studio for small businesses in southeastern Michigan: brand identity, websites, photography, and video from one place, plus ongoing support to keep it all running.",
       "url": "https://greenbarncreative.com",
       "logo": "https://greenbarncreative.com/greenbarn_green_horizontal.svg",
       "image": "https://greenbarncreative.com/og.jpg",
@@ -71,11 +71,7 @@ const logoSrc =
         "addressRegion": "MI",
         "addressCountry": "US"
       },
-      "areaServed": [
-        { "@type": "City", "name": "Dearborn" },
-        { "@type": "City", "name": "Detroit" },
-        { "@type": "State", "name": "Michigan" }
-      ],
+      "areaServed": { "@type": "Place", "name": "Southeastern Michigan" },
       "founder": { "@type": "Person", "name": "Evan Elise Gonzalez" },
       "sameAs": [
         "https://www.instagram.com/YOUR_INSTAGRAM_HANDLE",
@@ -89,16 +85,24 @@ const logoSrc =
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Small Business Brand Support",
-              "description": "Brand identity, websites, photography, and film for small businesses."
+              "name": "Brand Building",
+              "description": "Logo and brand kits, brand tune-ups, and websites for small businesses."
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Corporate Event Coverage",
-              "description": "Photo and video coverage for corporate events and activations."
+              "name": "Photo and Video",
+              "description": "On-location shoot days, brand video, and event coverage."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ongoing Support",
+              "description": "Website care, Google Business Profile upkeep, and social posting."
             }
           }
         ]
@@ -139,7 +143,7 @@ const logoSrc =
     <div class="wrap contact-inner">
       <div>
         <h2>Start a<br><em>conversation.</em></h2>
-        <p>Have a project in mind or just want to say hello, send a note and we'll get back to you.</p>
+        <p>Tell us where your business is and where you want it to go. Every project starts with a free discovery call, and you'll have a clear proposal with scope, price, and timeline within two business days.</p>
       </div>
 
       <form id="contact-form" novalidate>
